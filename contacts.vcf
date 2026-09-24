@@ -1,0 +1,21 @@
+BEGIN:VCARD
+VERSION:3.0
+FN:Mario Rossi
+N:Rossi;Mario;;;
+TEL;TYPE=CELL:+39 333 1112233
+EMAIL;TYPE=INTERNET:mario.rossi@example.com
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Giulia Bianchi
+N:Bianchi;Giulia;;;
+TEL;TYPE=CELL:+39 340 9876543
+EMAIL;TYPE=INTERNET:giulia.bianchi@example.com
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Luca Verdi
+N:Verdi;Luca;;;
+TEL;TYPE=CELL:+39 348 5556677
+EMAIL;TYPE=INTERNET:luca.verdi@example.com
+END:VCARD

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Relink" />
+  <title>Relink — Rubrica</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="list-view">
+    <header class="app-header">
+      <div class="sub">
+        <h1>Relink</h1>
+        <a href="setup/">Setup CardDAV</a>
+      </div>
+      <label class="visually-hidden" for="search" style="position:absolute;left:-9999px">Cerca contatti</label>
+      <input id="search" type="search" placeholder="Cerca contatti…" autocomplete="off" enterkeyhint="search" />
+    </header>
+    <main>
+      <p id="status" aria-live="polite"></p>
+      <ul id="contact-list" class="contact-list"></ul>
+      <p id="empty" class="empty" hidden>Nessun contatto trovato.</p>
+    </main>
+  </div>
+
+  <div id="detail" aria-live="polite">
+    <button type="button" class="back-btn" id="btn-back">← Indietro</button>
+    <div class="detail-card">
+      <div class="detail-avatar" id="detail-avatar" aria-hidden="true"></div>
+      <h2 id="detail-name"></h2>
+      <div class="detail-fields" id="detail-fields"></div>
+      <div class="actions">
+        <a class="action-btn call" id="btn-call">Chiama</a>
+        <a class="action-btn email" id="btn-email">Email</a>
+        <a class="action-btn wa" id="btn-wa">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
