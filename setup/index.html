@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563eb" />
+  <title>Relink — Setup CardDAV</title>
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <div class="setup-wrap">
+    <p><a href="../" style="color:var(--muted);text-decoration:none">← Torna alla rubrica</a></p>
+    <h1>Setup CardDAV</h1>
+    <p class="lead">
+      Per sincronizzare i contatti anche nell’app Contatti di iOS, aggiungi un account CardDAV
+      con i dati qui sotto. I valori in <strong>giallo</strong> sono segnaposto: sostituiscili con i tuoi.
+    </p>
+
+    <div class="field">
+      <label>URL server CardDAV <span class="placeholder-tag">segnaposto</span></label>
+      <div class="field-row">
+        <code id="val-url" class="value">https://TUO-DOMINIO.example/radicale/TUO-UTENTE/</code>
+        <button type="button" class="copy-btn" data-copy="val-url">Copia</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Username <span class="placeholder-tag">segnaposto</span></label>
+      <div class="field-row">
+        <code id="val-user" class="value">TUO-UTENTE</code>
+        <button type="button" class="copy-btn" data-copy="val-user">Copia</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Password <span class="placeholder-tag">segnaposto</span></label>
+      <div class="field-row">
+        <code id="val-pass" class="value">TUA-PASSWORD</code>
+        <button type="button" class="copy-btn" data-copy="val-pass">Copia</button>
+      </div>
+    </div>
+
+    <div class="howto">
+      <h2>Su iPhone</h2>
+      <ol>
+        <li>Apri <strong>Impostazioni → Contatti → Account → Altro → Aggiungi account CardDAV</strong>.</li>
+        <li>Incolla Server, Utente e Password dai campi sopra (sostituisci i segnaposto).</li>
+        <li>Salva. I contatti del server compariranno nell’app Contatti.</li>
+      </ol>
+      <p style="margin:12px 0 0;color:var(--muted);font-size:0.9rem">
+        Testo pronto da ricordare:
+        <strong style="color:var(--text)">Impostazioni → Contatti → Account → Altro → Aggiungi account CardDAV</strong>
+      </p>
+      <p style="margin-top:8px">
+        <button type="button" class="copy-btn" data-text="Impostazioni → Contatti → Account → Altro → Aggiungi account CardDAV" style="min-height:44px">Copia istruzione</button>
+      </p>
+    </div>
+
+    <div class="deploy-note">
+      <strong style="color:var(--text)">Deploy</strong><br />
+      Istruzioni complete per pubblicare il frontend, avviare Radicale con Docker e configurare HTTPS
+      (es. Caddy) sono nel file <code>DEPLOY.md</code> del repository.
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        let text = btn.dataset.text || '';
+        if (btn.dataset.copy) {
+          const el = document.getElementById(btn.dataset.copy);
+          text = el ? el.textContent.trim() : '';
+        }
+        try {
+          await navigator.clipboard.writeText(text);
+          const prev = btn.textContent;
+          btn.textContent = 'Copiato';
+          btn.classList.add('copied');
+          setTimeout(() => {
+            btn.textContent = prev;
+            btn.classList.remove('copied');
+          }, 1500);
+        } catch (e) {
+          alert('Copia non riuscita. Seleziona il testo manualmente.');
+        }
+      });
+    });
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('../sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
