@@ -19,4 +19,4 @@ Stato: idea in esplorazione. Non c'è ancora un'implementazione del grafo.
 
 ## Contributi
 
-Repo privato. Idee e integrazioni da discutere prima di costruire.
+Relink è un progetto open source e questo repository è pubblico. Idee e integrazioni sono benvenute, da discutere prima di costruire.
