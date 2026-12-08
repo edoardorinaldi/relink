@@ -12,9 +12,9 @@ Il grafo serve anche se l'assistant parla solo con te. Quando gli assistant parl
 
 ## Idea
 
-- Un grafo di persone (nodi) e relazioni (archi), alimentato da email, chat, calendari e rubrica.
+- Un grafo di persone (nodi) e relazioni (archi), alimentato da email, chat, calendari e rubrica. Le relazioni collegano due contatti qualsiasi e sono bidirezionali, con inversa automatica (es. coniugi; genitore/figlio).
 - Le persone continuano a usare Gmail, WhatsApp e gli altri strumenti. Relink contiene solo le informazioni che non possono vivere negli altri strumenti già connessi all'assistant.
-- Ogni assistant autorizzato ha accesso in lettura e scrittura, così il grafo cresce sia con le conversazioni a giocatore singolo sia con quelle multiplayer.
+- Ogni assistant autorizzato ha accesso CRUD completo (create, read, update e delete su persone, relazioni e permessi), così il grafo cresce sia con le conversazioni a giocatore singolo sia con quelle multiplayer.
 - Permessi per contatto e per tema: cosa può sapere o condividere ciascuna persona, con chi, e con quali condizioni.
 - Una richiesta di condivisione tra assistant è approvata dalla controparte o dal suo assistant.
 - Lungo termine: il grafo come "digital twin", una directory che contiene ciò che di solito sta nel memory.md di un agente.
@@ -29,4 +29,4 @@ Perché una persona dovrebbe gestire Relink invece di lasciare che il proprio as
 
 ## Storia
 
-La spec V1 (PWA rubrica con backend CardDAV) è nel README di questo repo.
+La spec V1 (PWA rubrica con backend CardDAV) è in [docs/v1-pwa-spec.md](docs/v1-pwa-spec.md). È un precedente, non la direzione attuale, e non è mai stata implementata.
